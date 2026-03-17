@@ -1,0 +1,32 @@
+{
+  "name": "jntugv-certification-backend",
+  "private": true,
+  "version": "0.1.0",
+  "type": "module",
+  "scripts": {
+    "start": "node server.js",
+    "dev": "node --watch server.js",
+    "create:admin": "node scripts/create-admin.mjs",
+    "grant:admin": "node scripts/grant-admin.mjs"
+  },
+  "dependencies": {
+    "bcryptjs": "^3.0.3",
+    "compression": "^1.8.1",
+    "cors": "^2.8.5",
+    "drizzle-orm": "^0.36.0",
+    "express": "^5.1.0",
+    "express-rate-limit": "^8.2.1",
+    "firebase": "^12.3.0",
+    "google-auth-library": "^10.5.0",
+    "helmet": "^8.1.0",
+    "jsonwebtoken": "^9.0.2",
+    "morgan": "^1.10.1",
+    "nodemailer": "^7.0.12",
+    "pg": "^8.20.0",
+    "zod": "^4.1.11",
+    "dotenv": "^16.6.1"
+  },
+  "devDependencies": {
+    "firebase-admin": "^12.7.0"
+  }
+}
