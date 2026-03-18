@@ -1,5 +1,6 @@
 /* eslint-disable no-console */
 import 'dotenv/config';
+import dns from 'dns';
 import pkg from 'pg';
 const { Pool } = pkg;
 import { drizzle } from 'drizzle-orm/node-postgres';
@@ -7,12 +8,28 @@ import bcrypt from 'bcryptjs';
 import { randomUUID } from 'crypto';
 import * as schema from './schema.js';
 
-const {
-  DATABASE_URL = 'postgresql://postgres:Likhith%4032@localhost:5432/Jntu_Course'
-} = process.env;
+dns.setDefaultResultOrder('ipv4first');
+
+const DATABASE_URL = process.env.DATABASE_URL;
+
+if (!DATABASE_URL) {
+  throw new Error('DATABASE_URL is not set properly.');
+}
+
+const parsedDatabaseUrl = new URL(DATABASE_URL);
+const isLocalDatabase = ['localhost', '127.0.0.1'].includes(parsedDatabaseUrl.hostname);
+
+console.log(
+  `Using database host "${parsedDatabaseUrl.hostname}" with database "${parsedDatabaseUrl.pathname.replace(/^\//, '')}".`
+);
 
 const pool = new Pool({
   connectionString: DATABASE_URL,
+  ssl: isLocalDatabase
+    ? false
+    : {
+        rejectUnauthorized: false
+      }
 });
 
 pool.on('error', (err) => {
